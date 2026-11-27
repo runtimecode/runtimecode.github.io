@@ -15,6 +15,7 @@ import articles from "./articles/articles";
 import dsaContent from "./learning/DSA/dsa";
 import systemDesignContent from "./learning/Systemdesign/systemDesign";
 import lldContent from "./learning/LLD/lld";
+import awsContent from "./learning/AWS/aws";
 import projects, { sortProjectsNewestFirst } from "./projects/projects";
 import {
   mergeArticleOverrides,
@@ -191,6 +192,7 @@ function App() {
     dsa: dsaContent,
     "system-design": systemDesignContent,
     lld: lldContent,
+    aws: awsContent,
   };
   const learningContentByTopic = Object.fromEntries(
     Object.entries(baseLearningContent).map(([topic, content]) => [

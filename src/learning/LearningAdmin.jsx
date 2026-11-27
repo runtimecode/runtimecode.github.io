@@ -11,6 +11,7 @@ const topics = [
     filename: "systemDesign.js",
   },
   { slug: "lld", title: "LLD", folder: "LLD", filename: "lld.js" },
+  { slug: "aws", title: "AWS", folder: "AWS", filename: "aws.js" },
 ];
 
 function slugify(value) {

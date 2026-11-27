@@ -41,6 +41,19 @@ const sections = [
       "Extensibility and testability",
     ],
   },
+  {
+    slug: "aws",
+    shortTitle: "AWS",
+    title: "AWS Services",
+    description:
+      "A practical guide to core AWS services: what each one does, when it helps, how its pricing works, and which alternatives overlap.",
+    focusAreas: [
+      "Compute and application hosting",
+      "Networking and API entry points",
+      "Storage and databases",
+      "Messaging, security, and operations",
+    ],
+  },
 ];
 
 function LearningAndSharing({
@@ -113,6 +126,85 @@ function LearningAndSharing({
                 <p className="section-kicker">{selectedContent.type}</p>
                 <h2 className="learning-entry-title">{selectedContent.title}</h2>
                 <p className="learning-topic-description">{selectedContent.summary}</p>
+                {selectedContent.overviewDiagram && (
+                  <div className="learning-code-list">
+                    <MermaidDiagram
+                      source={selectedContent.overviewDiagram.code}
+                      title={selectedContent.overviewDiagram.title}
+                    />
+                  </div>
+                )}
+                {selectedContent.componentGroups && (
+                  <section
+                    aria-label={
+                      selectedContent.componentCatalogTitle ||
+                      "System design component catalog"
+                    }
+                    className="learning-component-catalog"
+                  >
+                    <div className="learning-catalog-heading">
+                      <p className="section-kicker">Architecture toolbox</p>
+                      <h3>
+                        {selectedContent.componentCatalogTitle ||
+                          "Common building blocks"}
+                      </h3>
+                      <p>
+                        {selectedContent.componentCatalogDescription ||
+                          "These are options, not a required checklist. Choose based on the system's needs and the team's ability to operate them."}
+                      </p>
+                    </div>
+                    {selectedContent.componentGroups.map((group) => (
+                      <section className="learning-component-group" key={group.title}>
+                        <h4>{group.title}</h4>
+                        <div className="learning-component-grid">
+                          {group.components.map((component) => (
+                            <article
+                              className="learning-component-card"
+                              key={component.name}
+                            >
+                              <h5>{component.name}</h5>
+                              <p>{component.description}</p>
+                              {component.why && (
+                                <p>
+                                  <strong>Why use it:</strong> {component.why}
+                                </p>
+                              )}
+                              {component.cost && (
+                                <p>
+                                  <strong>Cost drivers:</strong> {component.cost}
+                                </p>
+                              )}
+                              {(component.overlap || component.decision) && (
+                                <p className="learning-component-decision">
+                                  <strong>
+                                    {component.overlap ? "Compare:" : "Design note:"}
+                                  </strong>{" "}
+                                  {component.overlap || component.decision}
+                                </p>
+                              )}
+                              {component.links?.length > 0 && (
+                                <p className="learning-component-links">
+                                  {component.links.map((link, index) => (
+                                    <span key={link.url}>
+                                      {index > 0 && " · "}
+                                      <a
+                                        href={link.url}
+                                        rel="noopener noreferrer"
+                                        target="_blank"
+                                      >
+                                        {link.label}
+                                      </a>
+                                    </span>
+                                  ))}
+                                </p>
+                              )}
+                            </article>
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </section>
+                )}
                 {selectedContent.sections.map((item) => (
                   <article className="learning-entry-section" key={item.heading}>
                     <h3>{item.heading}</h3>
