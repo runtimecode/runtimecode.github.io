@@ -3065,6 +3065,172 @@ body {
   outline-offset: 3px;
 }
 
+.blind75-section > h2 {
+  margin: 0;
+  font-family: Manrope, "Avenir Next", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.blind75-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 24px 0 18px;
+}
+
+.blind75-progress div {
+  display: grid;
+  gap: 2px;
+  min-height: 76px;
+  place-content: center;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 6px;
+  background: var(--portfolio-wash);
+  text-align: center;
+}
+
+.blind75-progress strong {
+  font-family: Manrope, "Avenir Next", sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.blind75-progress span {
+  color: var(--portfolio-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.blind75-list {
+  display: grid;
+  gap: 12px;
+}
+
+.blind75-card {
+  padding: 16px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.blind75-card.is-solved {
+  border-color: rgba(45, 111, 75, 0.38);
+  background: #f6faf7;
+}
+
+.blind75-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blind75-card-heading h3 {
+  margin: 3px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.blind75-category {
+  margin: 0;
+  color: var(--portfolio-muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.blind75-status {
+  flex: none;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--portfolio-wash);
+  color: #4f554e;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.blind75-card.is-solved .blind75-status {
+  background: #dcebdd;
+  color: #285a39;
+}
+
+.blind75-description {
+  margin: 10px 0 0;
+  color: #62665f;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.blind75-guidance {
+  margin-top: 10px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 5px;
+  background: var(--portfolio-wash);
+}
+
+.blind75-guidance summary {
+  padding: 9px 11px;
+  color: #51554e;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.blind75-guidance p {
+  margin: 0;
+  padding: 0 11px 10px;
+  color: #62665f;
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.blind75-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.blind75-leetcode-link {
+  color: var(--portfolio-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blind75-done {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--portfolio-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.blind75-done.is-done {
+  border-color: #285a39;
+  background: #285a39;
+  color: #fff;
+}
+
+.blind75-leetcode-link:focus-visible,
+.blind75-done:focus-visible,
+.blind75-guidance summary:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+
 .learning-admin-topic-picker {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
@@ -3200,6 +3366,10 @@ body {
   .learning-sharing-nav .section-kicker { grid-column: 1 / -1; }
   .learning-topic-link { padding: 0 8px; text-align: center; }
   .learning-topic-content { padding: 20px 16px; }
+  .blind75-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blind75-card-heading { align-items: center; }
+  .blind75-actions { align-items: stretch; }
+  .blind75-leetcode-link { align-self: center; }
   .learning-admin-topic-picker { grid-template-columns: 1fr; }
   .learning-admin-topic-picker .article-admin-export-note { grid-column: auto; }
   .learning-focus-block ul { grid-template-columns: 1fr; }

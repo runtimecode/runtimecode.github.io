@@ -1,5 +1,9 @@
 import MermaidDiagram from "./MermaidDiagram";
 import TopbarSocialLinks from "../TopbarSocialLinks";
+import { useEffect, useState } from "react";
+import blind75 from "./Blind75/blind75";
+
+const BLIND75_PROGRESS_KEY = "runtimecode.blind75-progress.v1";
 
 const sections = [
   {
@@ -54,7 +58,142 @@ const sections = [
       "Messaging, security, and operations",
     ],
   },
+  {
+    slug: "must-solve",
+    shortTitle: "Must Solve",
+    title: "Blind 75",
+    description:
+      "The essential Blind 75 problem set, organized by topic. Open a problem, reveal the high-level approach, and track your progress.",
+    focusAreas: [
+      "Arrays and binary",
+      "Dynamic programming and graphs",
+      "Linked lists, trees, and intervals",
+      "Strings, matrix, backtracking, trie, and heap",
+    ],
+  },
 ];
+
+function readBlind75Progress() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(BLIND75_PROGRESS_KEY) || "{}");
+    return {
+      visited: Array.isArray(saved.visited) ? saved.visited : [],
+      solved: Array.isArray(saved.solved) ? saved.solved : [],
+    };
+  } catch (error) {
+    return { visited: [], solved: [] };
+  }
+}
+
+function MustSolveBlind75() {
+  const [progress, setProgress] = useState(readBlind75Progress);
+
+  useEffect(() => {
+    window.localStorage.setItem(BLIND75_PROGRESS_KEY, JSON.stringify(progress));
+  }, [progress]);
+
+  const visitedCount = progress.visited.filter((id) =>
+    blind75.some((problem) => problem.id === id)
+  ).length;
+  const solvedCount = progress.solved.filter((id) =>
+    blind75.some((problem) => problem.id === id)
+  ).length;
+  const remainingCount = blind75.length - solvedCount;
+
+  const markVisited = (problemId) => {
+    setProgress((current) => ({
+      ...current,
+      visited: current.visited.includes(problemId)
+        ? current.visited
+        : [...current.visited, problemId],
+    }));
+  };
+
+  const toggleSolved = (problemId) => {
+    setProgress((current) => {
+      const isSolved = current.solved.includes(problemId);
+      return {
+        visited: current.visited.includes(problemId)
+          ? current.visited
+          : [...current.visited, problemId],
+        solved: isSolved
+          ? current.solved.filter((id) => id !== problemId)
+          : [...current.solved, problemId],
+      };
+    });
+  };
+
+  return (
+    <section className="blind75-section">
+      <p className="section-kicker">Essential problem set</p>
+      <h2>Blind 75</h2>
+      <p className="learning-topic-description">
+        Ordered by commonly observed interview frequency across major companies,
+        with the most frequently asked patterns first. Open the LeetCode link to
+        mark a problem visited, and select Done after solving it.
+      </p>
+
+      <div className="blind75-progress" aria-label="Blind 75 progress">
+        <div><strong>{visitedCount}</strong><span>Visited</span></div>
+        <div><strong>{solvedCount}</strong><span>Solved</span></div>
+        <div><strong>{remainingCount}</strong><span>Remaining</span></div>
+        <div><strong>{blind75.length}</strong><span>Total</span></div>
+      </div>
+
+      <div className="blind75-list">
+        {blind75.map((problem, index) => {
+          const visited = progress.visited.includes(problem.id);
+          const solved = progress.solved.includes(problem.id);
+          return (
+            <article
+              className={`blind75-card${solved ? " is-solved" : ""}`}
+              key={problem.id}
+            >
+              <div className="blind75-card-heading">
+                <div>
+                  <p className="blind75-category">
+                    {String(index + 1).padStart(2, "0")} · {problem.category}
+                    {index < 20 ? " · Very high frequency" : index < 45 ? " · High frequency" : " · Essential"}
+                  </p>
+                  <h3>{problem.title}</h3>
+                </div>
+                {(visited || solved) && (
+                  <span className="blind75-status">
+                    {solved ? "Solved" : "Visited"}
+                  </span>
+                )}
+              </div>
+              <p className="blind75-description">{problem.description}</p>
+              <details className="blind75-guidance">
+                <summary>High-level guidance</summary>
+                <p>{problem.guidance}</p>
+              </details>
+              <div className="blind75-actions">
+                <a
+                  className="blind75-leetcode-link"
+                  href={problem.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  onClick={() => markVisited(problem.id)}
+                >
+                  Solve on LeetCode <span aria-hidden="true">↗</span>
+                </a>
+                <button
+                  className={solved ? "blind75-done is-done" : "blind75-done"}
+                  type="button"
+                  aria-pressed={solved}
+                  onClick={() => toggleSolved(problem.id)}
+                >
+                  {solved ? "Solved ✓" : "Mark done"}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 function LearningAndSharing({
   contentByTopic,
@@ -245,6 +384,8 @@ function LearningAndSharing({
                   </time>
                 )}
               </>
+            ) : activeSection.slug === "must-solve" ? (
+              <MustSolveBlind75 />
             ) : (
               <>
                 <p className="section-kicker">Learning area</p>
