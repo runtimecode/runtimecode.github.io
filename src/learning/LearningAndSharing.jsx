@@ -2,8 +2,10 @@ import MermaidDiagram from "./MermaidDiagram";
 import TopbarSocialLinks from "../TopbarSocialLinks";
 import { useEffect, useState } from "react";
 import blind75 from "./Blind75/blind75";
+import mustSolveSystemDesign from "./Systemdesign/mustSolveSystemDesign";
 
 const BLIND75_PROGRESS_KEY = "runtimecode.blind75-progress.v1";
+const SYSTEM_DESIGN_PROGRESS_KEY = "runtimecode.system-design-progress.v1";
 
 const sections = [
   {
@@ -83,6 +85,135 @@ function readBlind75Progress() {
   } catch (error) {
     return { visited: [], solved: [] };
   }
+}
+
+function readSystemDesignProgress() {
+  try {
+    const saved = JSON.parse(
+      window.localStorage.getItem(SYSTEM_DESIGN_PROGRESS_KEY) || "{}"
+    );
+    return {
+      visited: Array.isArray(saved.visited) ? saved.visited : [],
+      solved: Array.isArray(saved.solved) ? saved.solved : [],
+    };
+  } catch (error) {
+    return { visited: [], solved: [] };
+  }
+}
+
+function MustSolveSystemDesign() {
+  const [progress, setProgress] = useState(readSystemDesignProgress);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      SYSTEM_DESIGN_PROGRESS_KEY,
+      JSON.stringify(progress)
+    );
+  }, [progress]);
+
+  const visitedCount = mustSolveSystemDesign.filter((problem) =>
+    progress.visited.includes(problem.id)
+  ).length;
+  const solvedCount = mustSolveSystemDesign.filter((problem) =>
+    progress.solved.includes(problem.id)
+  ).length;
+
+  const markVisited = (problemId) => {
+    setProgress((current) => ({
+      visited: current.visited.includes(problemId)
+        ? current.visited
+        : [...current.visited, problemId],
+      solved: current.solved,
+    }));
+  };
+
+  const toggleSolved = (problemId) => {
+    setProgress((current) => {
+      const isSolved = current.solved.includes(problemId);
+      return {
+        visited: current.visited.includes(problemId)
+          ? current.visited
+          : [...current.visited, problemId],
+        solved: isSolved
+          ? current.solved.filter((id) => id !== problemId)
+          : [...current.solved, problemId],
+      };
+    });
+  };
+
+  return (
+    <section className="system-design-must-solve">
+      <p className="section-kicker">Must solve · High interview frequency</p>
+      <h2>10 Essential System Design Problems</h2>
+      <p className="learning-topic-description">
+        Practice these problems in descending interview frequency. Reveal the
+        guidance, sketch the architecture, and mark each problem as visited or
+        completed.
+      </p>
+
+      <div className="system-design-progress" aria-label="System Design progress">
+        <div><strong>{visitedCount}</strong><span>Visited</span></div>
+        <div><strong>{solvedCount}</strong><span>Solved</span></div>
+        <div>
+          <strong>{mustSolveSystemDesign.length - solvedCount}</strong>
+          <span>Remaining</span>
+        </div>
+        <div><strong>{mustSolveSystemDesign.length}</strong><span>Total</span></div>
+      </div>
+
+      <div className="system-design-must-solve-list">
+        {mustSolveSystemDesign.map((problem, index) => {
+          const visited = progress.visited.includes(problem.id);
+          const solved = progress.solved.includes(problem.id);
+          return (
+            <article
+              className={`system-design-must-solve-card${solved ? " is-solved" : ""}`}
+              key={problem.id}
+            >
+              <div className="blind75-card-heading">
+                <div>
+                  <p className="blind75-category">
+                    {String(index + 1).padStart(2, "0")}
+                    {index < 3
+                      ? " · Very high frequency"
+                      : index < 7
+                        ? " · High frequency"
+                        : " · Essential"}
+                  </p>
+                  <h3>{problem.title}</h3>
+                </div>
+                {(visited || solved) && (
+                  <span className="blind75-status">
+                    {solved ? "Solved" : "Visited"}
+                  </span>
+                )}
+              </div>
+              <p className="blind75-description">{problem.description}</p>
+              <details
+                className="blind75-guidance"
+                onToggle={(event) => {
+                  if (event.currentTarget.open) markVisited(problem.id);
+                }}
+              >
+                <summary>High-level guidance</summary>
+                <p>{problem.guidance}</p>
+              </details>
+              <div className="blind75-actions">
+                <button
+                  className={solved ? "blind75-done is-done" : "blind75-done"}
+                  type="button"
+                  aria-pressed={solved}
+                  onClick={() => toggleSolved(problem.id)}
+                >
+                  {solved ? "Solved ✓" : "Mark done"}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 function MustSolveBlind75() {
@@ -391,6 +522,10 @@ function LearningAndSharing({
                 <p className="section-kicker">Learning area</p>
                 <h2 id={`learning-${activeSection.slug}-title`}>{activeSection.title}</h2>
                 <p className="learning-topic-description">{activeSection.description}</p>
+
+                {activeSection.slug === "system-design" && (
+                  <MustSolveSystemDesign />
+                )}
 
                 <div className="learning-focus-block">
                   <h3>Focus areas</h3>

@@ -3231,6 +3231,74 @@ body {
   outline-offset: 3px;
 }
 
+.system-design-must-solve {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 6px;
+  background: #fbfbfa;
+}
+
+.system-design-must-solve > h2 {
+  margin: 0;
+  font-family: Manrope, "Avenir Next", sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.system-design-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 14px;
+}
+
+.system-design-progress div {
+  display: grid;
+  gap: 2px;
+  min-height: 76px;
+  place-content: center;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 6px;
+  background: var(--portfolio-wash);
+  text-align: center;
+}
+
+.system-design-progress strong {
+  font-family: Manrope, "Avenir Next", sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.system-design-progress span {
+  color: var(--portfolio-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.system-design-must-solve-list {
+  display: grid;
+  gap: 10px;
+}
+
+.system-design-must-solve-card {
+  padding: 14px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.system-design-must-solve-card.is-solved {
+  border-color: rgba(45, 111, 75, 0.38);
+  background: #f6faf7;
+}
+
+.system-design-must-solve-card .blind75-actions {
+  justify-content: flex-end;
+}
+
 .learning-admin-topic-picker {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
@@ -3367,6 +3435,7 @@ body {
   .learning-topic-link { padding: 0 8px; text-align: center; }
   .learning-topic-content { padding: 20px 16px; }
   .blind75-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .system-design-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blind75-card-heading { align-items: center; }
   .blind75-actions { align-items: stretch; }
   .blind75-leetcode-link { align-self: center; }
